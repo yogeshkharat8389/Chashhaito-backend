@@ -1,26 +1,18 @@
 {
-  "name": "cashhaito-backend",
+  "name": "cashhaito",
   "private": true,
   "version": "3.0.0",
-  "type": "module",
+  "description": "CashHaiTo - cash <-> PhonePe exchange. frontend/ = React website, backend/ = Node API + MySQL.",
+  "workspaces": ["frontend", "backend"],
   "engines": { "node": ">=18.18" },
   "scripts": {
-    "dev": "node --watch src/index.js",
-    "start": "node src/index.js",
-    "db:init": "node src/scripts/initdb.js",
-    "db:demo": "node src/scripts/initdb.js --demo"
+    "dev": "concurrently -k -n api,web -c blue,cyan \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "db:init": "npm run db:init -w backend",
+    "db:demo": "npm run db:demo -w backend"
   },
-  "dependencies": {
-    "bcryptjs": "^2.4.3",
-    "compression": "^1.7.4",
-    "cookie-parser": "^1.4.6",
-    "dotenv": "^16.4.5",
-    "express": "^4.19.2",
-    "express-rate-limit": "^7.4.0",
-    "helmet": "^7.1.0",
-    "jsonwebtoken": "^9.0.2",
-    "mysql2": "^3.11.0",
-    "nodemailer": "^10.0.16",
-    "ws": "^8.18.0"
+  "devDependencies": {
+    "concurrently": "^8.2.2"
   }
 }
